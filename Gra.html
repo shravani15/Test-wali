@@ -1,0 +1,167 @@
+<!--Shravani Patil_39-->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Real-Time Classroom Attendance</title>
+ 
+    <!-- Import Chart.js library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+ 
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f4f4f4;
+        }
+ 
+        .chart-container {
+            width: 700px;
+            height: 400px;
+            margin: 30px auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+ 
+<body>
+ 
+    <h2>Real-Time Classroom Attendance</h2>
+ 
+    <p>
+        The chart automatically adds a new attendance value every three seconds.
+    </p>
+ 
+    <!-- Container for the chart -->
+    <div class="chart-container">
+ 
+        <!-- Canvas where Chart.js draws the chart -->
+        <canvas id="attendanceChart"></canvas>
+ 
+    </div>
+ 
+    <script>
+ 
+        // Select the canvas element
+        const chartCanvas =
+            document.getElementById("attendanceChart");
+ 
+        // Arrays used to store time labels and attendance values
+        const timeLabels = [];
+        const attendanceData = [];
+ 
+        // Create the bar chart
+        const attendanceChart = new Chart(chartCanvas, {
+ 
+            // Type of chart
+            type: "bar",
+ 
+            // Data displayed in the chart
+            data: {
+ 
+                // Time intervals displayed on the X-axis
+                labels: timeLabels,
+ 
+                datasets: [
+                    {
+                        // Name displayed in the legend
+                        label: "Number of Students Present",
+ 
+                        // Attendance values displayed on the Y-axis
+                        data: attendanceData,
+ 
+                        // Bar appearance
+                        backgroundColor: "lightyellow",
+                        borderColor: "yellow",
+                        borderWidth: 1
+                    }
+                ]
+            },
+ 
+            // Chart settings
+            options: {
+ 
+                // Chart adjusts according to screen size
+                responsive: true,
+ 
+                // Chart follows the container size
+                maintainAspectRatio: false,
+ 
+                plugins: {
+                    title: {
+                        display: true,
+                        text: "Live Classroom Attendance"
+                    },
+ 
+                    legend: {
+                        display: true
+                    }
+                },
+ 
+                scales: {
+                    y: {
+                        // Start Y-axis from zero
+                        beginAtZero: true,
+ 
+                        // Maximum number of students
+                        suggestedMax: 50,
+ 
+                        title: {
+                            display: true,
+                            text: "Number of Students"
+                        }
+                    },
+ 
+                    x: {
+                        title: {
+                            display: true,
+                            text: "Time"
+                        }
+                    }
+                }
+            }
+        });
+ 
+        // Function used to generate and display new attendance data
+        function addNewAttendance() {
+ 
+            // Generate a random attendance value between 20 and 40
+            const newAttendance =
+                Math.floor(Math.random() * 21) + 20;
+ 
+            // Get the current time
+            const currentTime =
+                new Date().toLocaleTimeString();
+ 
+            // Add current time to the labels array
+            timeLabels.push(currentTime);
+ 
+            // Add new attendance value to the data array
+            attendanceData.push(newAttendance);
+ 
+            // Keep only the latest 8 attendance records
+            if (timeLabels.length > 8) {
+ 
+                // Remove the oldest time
+                timeLabels.shift();
+ 
+                // Remove the oldest attendance value
+                attendanceData.shift();
+            }
+ 
+            // Redraw the chart using the latest data
+            attendanceChart.update();
+        }
+ 
+        // Add the first attendance reading immediately
+        addNewAttendance();
+ 
+        // Call the function every 3 seconds
+        setInterval(addNewAttendance, 3000);
+ 
+    </script>
+ 
+</body>
+</html>
+ 
